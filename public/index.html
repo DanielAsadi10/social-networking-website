@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Social Networking Website</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/public/css/styles.css" />
+  </head>
+
+  <body class="bg-light">
+    <!-- Global messages placeholder -->
+    <div class="container mt-3" id="globalMessage"></div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+      <div class="container">
+        <img src="/public/images/logo.png" alt="Logo" width="40" height="40" />
+        <a class="navbar-brand">Social Network</a>
+
+        <div class="collapse navbar-collapse" id="navMenu">
+          <ul class="navbar-nav me-auto"></ul>
+
+          <!-- Search -->
+          <form class="d-flex me-3" id="searchForm">
+            <input
+              id="searchInput"
+              class="form-control me-2"
+              type="search"
+              placeholder="Search users or posts"
+            />
+            <button class="btn btn-darknavy" type="submit">Search</button>
+          </form>
+
+          <!-- Login/Register buttons -->
+          <button
+            id="loginBtn"
+            class="btn btn-darknavy me-2"
+            data-bs-toggle="modal"
+            data-bs-target="#loginModal"
+          >
+            Login
+          </button>
+
+          <button
+            id="registerBtn"
+            class="btn btn-darknavy"
+            data-bs-toggle="modal"
+            data-bs-target="#registerModal"
+          >
+            Register
+          </button>
+
+          <!-- Username + Logout button -->
+          <div id="userMenu" class="d-none ms-3">
+            <span class="text-white me-3 fw-bold"
+              >Hello, <span id="userName">User</span></span
+            >
+            <button class="btn btn-outline-light btn-sm" onclick="logout()">
+              Logout
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- MAIN -->
+    <div class="container mt-4">
+      <div class="row">
+        <div class="col-md-8">
+          <!-- Create Post box -->
+          <div class="card mb-3">
+            <div class="card-header section-header">Create Post</div>
+            <div class="card-body">
+              <input
+                type="file"
+                id="postImage"
+                accept="image/*"
+                class="form-control mt-2"
+              />
+              <textarea
+                id="postContent"
+                class="form-control mb-2"
+                placeholder="Write something..."
+              ></textarea>
+              <button class="btn btn-primary mt-2" onclick="createPost()">
+                Post
+              </button>
+            </div>
+          </div>
+
+          <!-- My Posts -->
+          <div class="card mb-4">
+            <div class="card-header section-header">
+              <div>My Posts</div>
+            </div>
+            <ul id="myPostsList" class="list-group list-group-flush">
+              <li class="list-group-item text-muted">
+                Login to see your own posts.
+              </li>
+            </ul>
+          </div>
+
+          <!-- Followings' Feed -->
+          <div class="card">
+            <div class="card-header section-header">Your Feed</div>
+            <ul id="feedList" class="list-group list-group-flush"></ul>
+          </div>
+        </div>
+
+        <!-- RIGHT SIDEBAR -->
+        <div class="col-md-4">
+          <!-- Search Results -->
+          <div class="card mb-3">
+            <div class="card-header section-header">Search Results</div>
+            <div id="searchResults" class="card-body text-muted">
+              Search for users or posts above.
+            </div>
+          </div>
+
+          <!-- Following List + Suggestions -->
+          <div class="card mb-4">
+            <div class="card-header section-header">
+              <strong>Users You Follow</strong>
+            </div>
+            <ul id="followingList" class="list-group list-group-flush">
+              <li class="list-group-item text-muted">
+                Login to see your following list.
+              </li>
+            </ul>
+          </div>
+          <div class="card mt-3">
+            <div class="card-header section-header">You May Know</div>
+            <ul class="list-group list-group-flush" id="recommendedList">
+              <li class="list-group-item text-muted">
+                Login to see recommendations.
+              </li>
+            </ul>
+          </div>
+
+          <!-- Football Fixtures + Standing -->
+          <div class="card mt-3">
+            <div class="card-header section-header">Real Madrid | LaLiga</div>
+            <!-- Tabs -->
+            <ul class="nav nav-tabs" id="rmTabs">
+              <li class="nav-item">
+                <button
+                  class="nav-link active"
+                  id="fixtures-tab"
+                  data-bs-toggle="tab"
+                  data-bs-target="#fixturesTab"
+                >
+                  Fixtures
+                </button>
+              </li>
+              <li class="nav-item">
+                <button
+                  class="nav-link"
+                  id="standings-tab"
+                  data-bs-toggle="tab"
+                  data-bs-target="#standingsTab"
+                >
+                  LaLiga Standings
+                </button>
+              </li>
+            </ul>
+            <!-- Tab Content -->
+            <div class="tab-content p-3" id="rmTabsContent">
+              <div class="tab-pane fade show active" id="fixturesTab">
+                <div id="fixturesList">Loading Fixtures...</div>
+              </div>
+
+              <div class="tab-pane fade" id="standingsTab">
+                <div id="standingsList">Loading Standings...</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LOGIN MODAL -->
+    <div class="modal fade" id="loginModal" tabindex="-1">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Login</h5>
+            <button class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+
+          <div class="modal-body">
+            <form id="loginForm">
+              <input
+                type="text"
+                id="loginUsername"
+                class="form-control mb-2"
+                placeholder="Username"
+              />
+              <input
+                type="password"
+                id="loginPassword"
+                class="form-control mb-3"
+                placeholder="Password"
+              />
+              <button
+                type="button"
+                class="btn btn-primary w-100"
+                onclick="login()"
+              >
+                Login
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- REGISTER MODAL -->
+    <div class="modal fade" id="registerModal" tabindex="-1">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Register</h5>
+            <button class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+
+          <div class="modal-body">
+            <form id="registerForm">
+              <input
+                type="text"
+                id="registerUsername"
+                class="form-control mb-2"
+                placeholder="Username"
+              />
+              <input
+                type="password"
+                id="registerPassword"
+                class="form-control mb-3"
+                placeholder="Password"
+              />
+              <button
+                type="button"
+                class="btn btn-success w-100"
+                onclick="register()"
+              >
+                Create Account
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap + Script -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/public/js/script.js" defer></script>
+  </body>
+</html>

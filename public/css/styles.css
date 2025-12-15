@@ -1,0 +1,166 @@
+/* global style - Real Madrid signature navy and signature purple */
+:root {
+  --rm-navy: rgb(10, 26, 47);
+  --rm-navy-rgb: 10, 26, 47;
+  --bs-primary: var(--rm-navy);
+  --bs-primary-rgb: var(--rm-navy-rgb);
+  --rm-purple: #5a136b;
+  --rm-purple-rgb: 90, 19, 107;
+}
+
+body {
+  background-color: #f5f6f8;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.container {
+  margin-bottom: 40px;
+}
+
+/* NAVBAR */
+.navbar-brand {
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+#userMenu span {
+  font-size: 0.95rem;
+}
+
+.nav-tabs .nav-link.active {
+  color: #5504B4 !important;
+  font-weight: 600;
+  border-color: #5504B4 #5504B4 transparent !important;
+}
+
+.nav-tabs .nav-link {
+  color: #6a6a6a;
+}
+
+/* Cards */
+.card {
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  border-color: rgba(85, 4, 180, 0.2);
+  margin-top: 1.25rem !important;
+}
+
+/* Make card headers slightly sharper */
+.card-header {
+  background-color: #ffffff;
+  font-weight: 600;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+/* Headers */
+.section-header {
+  background: linear-gradient(to right,
+      rgba(85, 4, 180, 0.15),
+      rgba(85, 4, 180, 0.05));
+  color: #5504B4;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-left: 4px solid #5504B4;
+  border-radius: 4px;
+}
+
+/* Headers hover effect */
+.section-header:hover {
+  background: rgba(85, 4, 180, 0.25);
+}
+
+
+/* Feed & Posts */
+.list-group-item {
+  border: none;
+  border-bottom: 1px solid #efefef;
+  padding: 15px;
+}
+
+.list-group-item:last-child {
+  border-bottom: none;
+}
+
+/* Post author */
+.list-group-item strong {
+  font-size: 1rem;
+}
+
+/* Post content area */
+#postContent {
+  resize: vertical;
+  min-height: 80px;
+}
+
+/* Search result area */
+.form-control:focus {
+  border-color: var(--rm-navy) !important;
+  box-shadow: 0 0 0 0.15rem rgba(var(--rm-navy-rgb), 0.3) !important;
+}
+
+#searchResults {
+  font-size: 0.95rem;
+}
+
+#searchResults ul li {
+  padding: 12px 10px;
+}
+
+/* Fixtures list */
+#fixtureList li {
+  font-size: 0.9rem;
+  line-height: 1.4rem;
+}
+
+#fixtureList small {
+  color: #777;
+}
+
+/* Buttons */
+button {
+  border-radius: 5px !important;
+}
+
+.btn-primary {
+  background-color: var(--rm-navy) !important;
+  border-color: var(--rm-navy) !important;
+}
+
+.btn-primary:hover {
+  background-color: var(--rm-purple) !important;
+  border-color: var(--rm-purple) !important;
+}
+
+.btn-outline-primary {
+  color: var(--rm-navy) !important;
+  border-color: white !important;
+}
+
+.btn-outline-primary:hover {
+  background-color: var(--rm-purple) !important;
+  color: #fff !important;
+}
+
+/* Search, Login, and Register buttons - Dark navy */
+.btn-darknavy {
+  background-color: #0a1a2f !important;
+  border-color: #0a1a2f !important;
+  color: white !important;
+}
+
+.btn-darknavy:hover {
+  background-color: var(--rm-purple) !important;
+  border-color: #ffffff !important;
+}
+
+
+/* Modals */
+.modal-content {
+  border-radius: 10px;
+}
+
+/* Inputs inside modal */
+form input {
+  height: 42px;
+  font-size: 0.95rem;
+}
